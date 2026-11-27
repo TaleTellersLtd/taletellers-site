@@ -200,6 +200,15 @@
   var plans = [];
   function planStar() { plans.forEach(function (plan) { plan(); }); }
 
+  function updateLive(el) {
+    if (paused) return;
+    el.classList.toggle('is-live', !!el.fxSeen);
+    if (on && el.fxSeen) {
+      var meeting = el.querySelector('.loop-meeting-source');
+      if (meeting) meeting.replaceWith(meeting.content.cloneNode(true));
+    }
+  }
+
   // 1. The pause control, and what "on" means.
   function apply() {
     on = !reduce.matches && !paused;
@@ -207,7 +216,7 @@
     button.hidden = reduce.matches;
     button.textContent = paused ? 'Play motion' : 'Pause motion';
     // A loop that was already running stops where it is; one that comes on screen while paused stays a still.
-    if (!paused) each('[data-live]', function (el) { el.classList.toggle('is-live', !!el.fxSeen); });
+    each('[data-live]', updateLive);
     if (on) {
       planStar();
     } else {
@@ -226,7 +235,7 @@
     var live = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         entry.target.fxSeen = entry.isIntersecting;
-        if (!paused) entry.target.classList.toggle('is-live', entry.isIntersecting);
+        updateLive(entry.target);
       });
       planStar();
     }, { threshold: 0.05 });

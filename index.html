@@ -14,9 +14,9 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=6">
   <link rel="preload" href="fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/alegreya-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20">
+  <link rel="stylesheet" href="styles.css?v=21">
   <script src="site.js?v=9" defer></script>
-  <script src="effects.js?v=6" defer></script>
+  <script src="effects.js?v=7" defer></script>
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TaleTellers">
@@ -108,7 +108,7 @@
           <p class="standfirst">For Masonic lodges and Provinces, clubs, charities and local businesses. Your site can install on a phone like an app, and you edit it yourself. We host it; you keep your domain.</p>
           <p class="actions">
             <a class="btn" href="#pricing">Our services</a>
-            <a class="text-link" href="#work">Open a demo</a>
+            <a class="text-link" href="#work">Choose a demo</a>
           </p>
         </div>
       </div>
@@ -131,7 +131,9 @@
                  styles.css, "The phone loop"), cut to this frame. Without motion it is one still frame. -->
             <div class="frame frame-phone phone-loop" data-live>
               <img class="loop-home" src="images/pgl-phone.webp" width="520" height="1125" loading="lazy" alt="A Province’s site on a phone. A reminder arrives for tonight’s meeting; one tap opens the lodge’s next meetings.">
-              <img class="loop-meeting" src="images/pgl-app-meeting.webp" width="375" height="812" loading="lazy" fetchpriority="low" decoding="async" alt="">
+              <template class="loop-meeting-source">
+                <img class="loop-meeting" src="images/pgl-app-meeting.webp" width="375" height="812" loading="lazy" fetchpriority="low" decoding="async" alt="">
+              </template>
               <div class="loop-note" aria-hidden="true">
                 <p class="loop-from"><img src="images/pgl-crest.webp" width="72" height="72" loading="lazy" fetchpriority="low" decoding="async" alt=""> <span>Provincial Grand Lodge of Linlithgowshire</span> <span>now</span></p>
                 <p class="loop-title">Tonight, 7.30pm</p>
@@ -163,12 +165,6 @@
       <div class="wrap">
         <ol class="cases">
           <li class="case">
-            <figure class="case-media" data-reveal>
-              <img class="shot-desktop" src="images/pgl-desktop.webp?v=2" width="1440" height="900" loading="lazy"
-                   srcset="images/pgl-desktop-720.webp 720w, images/pgl-desktop.webp?v=2 1440w" sizes="auto, (max-width: 62rem) 80vw, 35rem"
-                   alt="Desktop view of the Provincial Grand Lodge of Linlithgowshire concept demo: green header, a yellow notices bar and This week in the Province, the lodge meetings for the next seven days.">
-              <img class="shot-phone" src="images/pgl-phone.webp" width="520" height="1125" loading="lazy" alt="The same demo on a phone, listing this week's lodge meetings across the Province.">
-            </figure>
             <div class="case-body" data-reveal="1">
               <h3>Provincial Grand Lodge of Linlithgowshire</h3>
               <p class="case-kind">Concept demo</p>
@@ -181,15 +177,15 @@
               </ul>
               <p><a class="demo-link" href="https://thescar4295.github.io/pgl-linlithgowshire-demo/">View the concept demo<span class="visually-hidden">: Provincial Grand Lodge of Linlithgowshire</span></a></p>
             </div>
+            <figure class="case-media" data-reveal>
+              <img class="shot-desktop" src="images/pgl-desktop.webp?v=2" width="1440" height="900" loading="lazy"
+                   srcset="images/pgl-desktop-720.webp 720w, images/pgl-desktop.webp?v=2 1440w" sizes="auto, (max-width: 62rem) 80vw, 35rem"
+                   alt="Desktop view of the Provincial Grand Lodge of Linlithgowshire concept demo: green header, a yellow notices bar and This week in the Province, the lodge meetings for the next seven days.">
+              <img class="shot-phone" src="images/pgl-phone.webp" width="520" height="1125" loading="lazy" alt="The same demo on a phone, listing this week's lodge meetings across the Province.">
+            </figure>
           </li>
 
           <li class="case">
-            <figure class="case-media" data-reveal>
-              <img class="shot-desktop" src="images/ab2000-desktop.webp" width="1440" height="900" loading="lazy"
-                   srcset="images/ab2000-desktop-720.webp 720w, images/ab2000-desktop.webp 1440w" sizes="auto, (max-width: 62rem) 80vw, 35rem"
-                   alt="Desktop view of the AB2000 concept demo: photographs of two tracked excavators, a road sweeper and a third excavator in the yard, above the headline Operated and self drive plant hire, with Call and Hire enquiry buttons.">
-              <img class="shot-phone" src="images/ab2000-phone.webp" width="520" height="1125" loading="lazy" alt="The same demo on a phone: the two excavators, the headline, and the Call and Hire enquiry buttons.">
-            </figure>
             <div class="case-body" data-reveal="1">
               <h3>AB2000</h3>
               <p class="case-kind">Concept demo</p>
@@ -202,6 +198,12 @@
               </ul>
               <p><a class="demo-link" href="https://thescar4295.github.io/ab2000-demo/">View the concept demo<span class="visually-hidden">: AB2000</span></a></p>
             </div>
+            <figure class="case-media" data-reveal>
+              <img class="shot-desktop" src="images/ab2000-desktop.webp" width="1440" height="900" loading="lazy"
+                   srcset="images/ab2000-desktop-720.webp 720w, images/ab2000-desktop.webp 1440w" sizes="auto, (max-width: 62rem) 80vw, 35rem"
+                   alt="Desktop view of the AB2000 concept demo: photographs of two tracked excavators, a road sweeper and a third excavator in the yard, above the headline Operated and self drive plant hire, with Call and Hire enquiry buttons.">
+              <img class="shot-phone" src="images/ab2000-phone.webp" width="520" height="1125" loading="lazy" alt="The same demo on a phone: the two excavators, the headline, and the Call and Hire enquiry buttons.">
+            </figure>
           </li>
         </ol>
 
@@ -227,6 +229,8 @@
       <div class="wrap">
         <ul class="plates">
           <li class="plate plate-site" data-reveal>
+            <h3>The website</h3>
+            <p>Built mobile-first from your own words and photos, with a privacy page included. Every site goes through automated checks for accessibility, broken links and speed before we hand it over.</p>
             <figure class="plate-figure">
               <div class="frame">
                 <div class="frame-bar"><span class="bar-long">Provincial Grand Lodge of Linlithgowshire, concept demo</span><span class="bar-short">PGL Linlithgowshire, concept demo</span></div>
@@ -235,16 +239,18 @@
                      alt="A Province website: notices and a calendar of the week's lodge meetings.">
               </div>
             </figure>
-            <h3>The website</h3>
-            <p>Built mobile-first from your own words and photos, with a privacy page included. Every site goes through automated checks for accessibility, broken links and speed before we hand it over.</p>
           </li>
 
           <li class="plate plate-app" data-reveal="1">
+            <h3>The app, with notifications</h3>
+            <p>People add the site to their phone’s home screen. Then a lodge can remind its members of the next meeting with one tap. The app comes with every site.</p>
             <figure class="plate-figure">
               <!-- PHONE LOOP: real screens of the PGL concept demo; the reminder card is HTML. Without motion it is one still frame. -->
               <div class="frame frame-phone plate-a phone-loop" data-live>
                 <img class="loop-home" src="images/pgl-phone.webp" width="520" height="1125" loading="lazy" alt="A Province’s site on a phone. A reminder arrives for tonight’s meeting; one tap opens the lodge’s next meetings.">
-                <img class="loop-meeting" src="images/pgl-app-meeting.webp" width="375" height="812" loading="lazy" alt="">
+                <template class="loop-meeting-source">
+                  <img class="loop-meeting" src="images/pgl-app-meeting.webp" width="375" height="812" loading="lazy" alt="">
+                </template>
                 <div class="loop-note" aria-hidden="true">
                   <p class="loop-from"><img src="images/pgl-crest.webp" width="72" height="72" loading="lazy" alt=""> <span>Provincial Grand Lodge of Linlithgowshire</span> <span>now</span></p>
                   <p class="loop-title">Tonight, 7.30pm</p>
@@ -256,11 +262,11 @@
                 <img src="images/admin-reminder-confirm.webp" width="560" height="431" loading="lazy" alt="The admin panel asking: This will send a message to 45 phones. Send it?">
               </div>
             </figure>
-            <h3>The app, with notifications</h3>
-            <p>People add the site to their phone’s home screen. Then a lodge can remind its members of the next meeting with one tap. The app comes with every site.</p>
           </li>
 
           <li class="plate plate-admin" data-reveal>
+            <h3>The admin panel, with history</h3>
+            <p>Sign in and change your text, notices and photos yourself. Every change is kept in a history, so anything can be put back.</p>
             <figure class="plate-figure">
               <div class="frame frame-phone plate-a">
                 <img src="images/admin-photos.webp?v=2" width="560" height="1093" loading="lazy" alt="The admin panel's Photos screen: the Forth Bridge on the home page, Hopetoun House on the about page and an old county map on the history page, each ready to change.">
@@ -269,11 +275,11 @@
                 <img src="images/admin-home.webp?v=2" width="520" height="880" loading="lazy" alt="The admin panel home screen, with sections for Notices, Meetings, Pages, Photos and People.">
               </div>
             </figure>
-            <h3>The admin panel, with history</h3>
-            <p>Sign in and change your text, notices and photos yourself. Every change is kept in a history, so anything can be put back.</p>
           </li>
 
           <li class="plate plate-host" data-reveal="1">
+            <h3>Hosting, on your own domain</h3>
+            <p>We host your site on Cloudflare Pages: fast, secure and on a global network. The address people type stays the one you own.</p>
             <figure class="plate-figure">
               <div class="frame">
                 <div class="frame-bar">www.your-own-domain.co.uk</div>
@@ -282,8 +288,6 @@
                      alt="A plant hire firm’s website shown under an address bar reading www.your-own-domain.co.uk.">
               </div>
             </figure>
-            <h3>Hosting, on your own domain</h3>
-            <p>We host your site on Cloudflare Pages: fast, secure and on a global network. The address people type stays the one you own.</p>
           </li>
         </ul>
       </div>

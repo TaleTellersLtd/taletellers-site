@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const { readFileSync, statSync } = require('node:fs');
 const { join } = require('node:path');
 const { runInNewContext } = require('node:vm');
+const checkLayout = require('./check_layout.cjs');
 
 const root = join(__dirname, '..');
 const read = name => readFileSync(join(root, name), 'utf8');
@@ -31,6 +32,19 @@ for (const name of ['index.html', 'work.html', 'privacy.html']) {
 assert.match(read('index.html'), /pgl-desktop-720\.webp 720w/);
 assert.match(read('index.html'), /ab2000-desktop-720\.webp 720w/);
 assert.match(read('work.html'), /ab2000-desktop-tall-720\.webp 720w/);
+const work = read('work.html');
+const workIntro = work.match(/<section class="page-head"[\s\S]*?<\/section>/)[0];
+assert.doesNotMatch(workIntro, /\bdata-reveal\b/, 'The Work introduction must be visible before reveals run');
+assert.deepEqual([...work.matchAll(/<figcaption>(.*?)<\/figcaption>/g)].map(match => match[1]), [
+  'Demo screenshots captured 12 November 2026.',
+  'Demo screenshots captured 12 November 2026. Fleet photographs: AB2000.'
+]);
+assert.match(work, /<li>“This week in the Province”:/);
+const home = read('index.html');
+assert.match(home, /<a class="text-link" href="#work">Choose a demo<\/a>/);
+const meetingImages = [...home.matchAll(/<template class="loop-meeting-source">\s*<img class="loop-meeting" src="images\/pgl-app-meeting\.webp"[^>]*>\s*<\/template>/g)];
+assert.equal(meetingImages.length, 2);
+assert.equal([...home.matchAll(/pgl-app-meeting\.webp/g)].length, meetingImages.length);
 assert.match(read('404.html'), /rel="stylesheet" href="\/styles\.css\?[^"]+"/);
 assert.match(css, /\[data-reveal\]:focus-within,[\s\S]+section:target \[data-reveal\] \{ opacity: 1; transform: none; transition: none;/);
 assert.match(css, /\.chapter-turn\.is-night \{ background: var\(--night\); \}/);
@@ -40,6 +54,7 @@ console.log('PASS: same-page skip links, header order, image alternatives and va
 function element() {
   const classes = new Set();
   return {
+    querySelector: () => null,
     classList: {
       contains: name => classes.has(name),
       add: name => classes.add(name),
@@ -66,6 +81,15 @@ function runNext(queue, now) {
 const rootElement = element();
 const button = { addEventListener(type, fn) { this[type] = fn; } };
 const sky = { ...element(), clientWidth: 320 };
+const phones = meetingImages.map(() => {
+  const phone = element();
+  const template = {
+    content: { cloneNode: () => ({ src: 'images/pgl-app-meeting.webp' }) },
+    replaceWith(meeting) { phone.meeting = meeting; }
+  };
+  phone.querySelector = selector => selector === '.loop-meeting-source' && !phone.meeting ? template : null;
+  return phone;
+});
 const figure = { firstChild: { nodeType: 3, nodeValue: '87K+' } };
 let cancelled = 0;
 const shooting = { parentNode: sky, style: {}, animate: () => ({ cancel() { cancelled++; } }) };
@@ -74,7 +98,7 @@ const document = {
   documentElement: rootElement,
   readyState: 'complete',
   querySelector: selector => selector === '.motion-toggle' ? button : null,
-  querySelectorAll: selector => ({ '.shooting': [shooting], '[data-live]': [sky] }[selector] || []),
+  querySelectorAll: selector => ({ '.shooting': [shooting], '[data-live]': [sky, ...phones] }[selector] || []),
   addEventListener() {}
 };
 function IntersectionObserver(callback) {
@@ -114,3 +138,21 @@ assert.equal(cancelled, 2);
 assert.equal(timers.size, 0);
 assert.equal(button.hidden, true);
 console.log('PASS: pause settles count-up, cancels shooting stars, saves the preference and honours reduced motion');
+
+observers[0]([{ target: phones[0], isIntersecting: true }]);
+assert.equal(phones[0].meeting, undefined, 'Reduced motion keeps a visible phone on its still');
+reduce.matches = false;
+reduce.change();
+assert.equal(phones[0].meeting.src, 'images/pgl-app-meeting.webp');
+assert.equal(phones[1].meeting, undefined, 'An offscreen phone stays on its still');
+button.click();
+observers[0]([{ target: phones[1], isIntersecting: true }]);
+assert.equal(phones[1].meeting, undefined, 'A newly visible phone stays on its still while paused');
+button.click();
+assert.equal(phones[1].meeting.src, 'images/pgl-app-meeting.webp');
+console.log('PASS: phone meeting screenshots load only when their loops can play');
+
+checkLayout().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

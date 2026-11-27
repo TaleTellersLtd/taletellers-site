@@ -86,7 +86,7 @@ and the site uses no external fonts, CDNs, trackers or analytics. `CNAME` sets t
 | `favicon.svg` | Site icon |
 | `CNAME` | Custom domain for GitHub Pages - leave alone |
 | `robots.txt`, `sitemap.xml` | Search discovery for the public pages (404 excluded) |
-| `scripts/check_site.py`, `scripts/check_site.cjs` | Offline source and motion regression checks |
+| `scripts/check_site.py`, `scripts/check_site.cjs`, `scripts/check_layout.cjs` | Offline source, motion and browser regression checks |
 
 ## Preview locally
 
@@ -101,7 +101,11 @@ The 404 page's "Back" button links to `/`, which only goes home when served from
 
 ## Check locally
 
-The offline checks use only Python and Node.js standard libraries.
+The offline checks use the Python and Node.js standard libraries. The Node.js check also runs a headless
+browser for phone layouts and keyboard focus. Use Node.js 22 or newer and an installed Edge, Chrome or Chromium.
+Set `CHROME_BIN` to the browser executable if the checker cannot find it.
+Inside an existing sandbox that prevents Chromium from starting, pass `--no-sandbox` to the Node.js
+check. It serves the checkout on loopback with a fresh browser profile.
 
 ```
 python scripts/check_site.py

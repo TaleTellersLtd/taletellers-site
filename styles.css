@@ -451,12 +451,14 @@ a:hover { text-decoration-thickness: 2px; }
   padding: 0;
   list-style: none;
 }
-.plate { grid-column: span 5; }
+.plate { display: flex; flex-direction: column; grid-column: span 5; }
 .plate-site,
 .plate-host { grid-column: span 7; }
 .plate h3 { margin: 1.1rem 0 0.4rem; }
 .plate p { max-width: 36rem; }
+.plate > p { margin-bottom: 0; }
 .plate-figure {
+  order: -1;
   position: relative;
   overflow: hidden;
   height: clamp(17rem, 27vw, 23rem);
@@ -728,21 +730,19 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 @media (max-width: 62rem) {
-  /* One column: every pair reads words first, then its picture (John, 12 Nov 2026). The HTML keeps its order;
-     "order" only moves the picture below its heading and text. */
+  /* One column follows the source order: words first, then the picture. */
   .case { row-gap: 1.75rem; }
   .case-media,
   .case:nth-child(even) .case-media,
   .case-body,
   .case:nth-child(even) .case-body { grid-column: 1 / -1; grid-row: auto; }
-  .case-body { order: -1; max-width: 38rem; }
+  .case-body { max-width: 38rem; }
 
   .plate,
   .plate-site,
   .plate-host { grid-column: 1 / -1; }
-  .plate { display: flex; flex-direction: column; }
   .plate h3 { margin-top: 0; }
-  .plate-figure { order: 1; margin-top: 1.1rem; }
+  .plate-figure { order: 0; margin-top: 1.1rem; }
   .plate-host .frame { margin-top: 0; }
 
   .tales { grid-template-columns: 1fr; }

@@ -91,8 +91,14 @@ def check_page(name):
                    for tag, attrs in page.tags if tag == "a")
     else:
         assert "style-src 'self'" in policy
-        assert any(tag == "link" and attrs.get("rel") == "canonical"
-                   and attrs.get("href") in (HOME, HOME + name) for tag, attrs in page.tags)
+        expected = HOME if name == "index.html" else HOME + name
+        canonicals = [attrs.get("href") for tag, attrs in page.tags
+                      if tag == "link" and "canonical" in attrs.get("rel", "").lower().split()]
+        assert canonicals == [expected], f"{name}: expected one canonical URL at {expected}"
+        for tag, attrs in page.tags:
+            if tag == "meta" and attrs.get("name", "").lower() in ("robots", "googlebot", "googlebot-news", "bingbot"):
+                directives = re.split(r"[,\s]+", attrs.get("content", "").lower())
+                assert not {"noindex", "none"}.intersection(directives), f"{name}: public page must be indexable"
     print(f"PASS: {name} local links, IDs, landmarks, SVGs, metadata and CSP")
 
 
