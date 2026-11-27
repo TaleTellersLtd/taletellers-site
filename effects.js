@@ -6,8 +6,8 @@
       reports no tilt (iPhones are never asked) gets a slow drift from the CSS instead.
    4. Download figures count up once. The HTML keeps the real numbers and gets them back at the end.
    5. Chapter II's cards tilt towards the pointer, and now and then a shooting star crosses its sky.
-   6. .is-night on the chapter page once it has been read. Only the gentle version uses it (styles.css, "The
-      gentle version"): there the page turn is a fade from paper into night.
+   6. .is-night on the chapter page once it has been read. In the gentle version the paper and ink switch
+      colours together and the stars fade in.
    Under prefers-reduced-motion: reduce nothing here moves anything: 1 to 5 stay off and only 6 has any effect.
    One requestAnimationFrame loop, alive only while something is easing. */
 (function () {
@@ -36,6 +36,12 @@
   function run(task) {
     if (tasks.indexOf(task) < 0) tasks.push(task);
     if (!frame) { last = performance.now(); frame = requestAnimationFrame(tick); }
+  }
+  function finishTasks() {
+    if (frame) cancelAnimationFrame(frame);
+    tasks.forEach(function (task) { task(1e6); });
+    tasks = [];
+    frame = 0;
   }
   function each(selector, fn) { Array.prototype.forEach.call(doc.querySelectorAll(selector), fn); }
   function clamp(n) { return Math.max(-1, Math.min(1, n)); }
@@ -162,13 +168,14 @@
   function setUpShootingStar(star) {
     var sky = star.parentNode;
     var timer = 0;
+    var flight;
     function shoot() {
       timer = 0;
       if (on && !doc.hidden && sky.classList.contains('is-live') && star.animate) {
         var far = Math.min(340, sky.clientWidth * 0.5);
         star.style.left = (8 + Math.random() * 55) + '%';
         star.style.top = (6 + Math.random() * 30) + '%';
-        star.animate([
+        flight = star.animate([
           { opacity: 0, transform: 'translate3d(0,0,0)' },
           { opacity: 1, offset: 0.2 },
           { opacity: 1, offset: 0.65 },
@@ -184,6 +191,11 @@
       timer = setTimeout(shoot, Math.max(wait, 3500));
     }
     plans.push(plan);
+    settle.push(function () {
+      clearTimeout(timer);
+      timer = 0;
+      if (flight) flight.cancel();
+    });
   }
   var plans = [];
   function planStar() { plans.forEach(function (plan) { plan(); }); }
@@ -196,10 +208,12 @@
     button.textContent = paused ? 'Play motion' : 'Pause motion';
     // A loop that was already running stops where it is; one that comes on screen while paused stays a still.
     if (!paused) each('[data-live]', function (el) { el.classList.toggle('is-live', !!el.fxSeen); });
-    if (!on) settle.forEach(function (rest) { rest(); });
-    else planStar();
-    // Reduced motion asked for mid-visit: nothing eases home, everything is simply at rest.
-    if (reduce.matches) tasks.forEach(function (task) { task(1e6); });
+    if (on) {
+      planStar();
+    } else {
+      settle.forEach(function (rest) { rest(); });
+      finishTasks();
+    }
   }
 
   function start() {
@@ -228,8 +242,7 @@
     each('.tale-stats dd, .tale-figure', function (el) { counts.observe(el); });
 
     // 6. The chapter page is "night" once its title, the word "Worlds", has climbed above the middle of the screen
-    //    (the top 45%), and paper again on the way back up. A class and nothing else: the stylesheet fades the
-    //    page with it under reduced motion, and ignores it where the page really turns.
+    //    (the top 45%), and paper again on the way back up. The stylesheet uses this class in reduced motion.
     var turn = doc.querySelector('.chapter-turn');
     var title = turn && turn.querySelector('.chapter-name');
     if (title) {
@@ -247,7 +260,7 @@
     if (reduce.addEventListener) reduce.addEventListener('change', apply);
     doc.addEventListener('visibilitychange', planStar);
     // Printing must never catch a number half-way up.
-    window.addEventListener('beforeprint', function () { tasks.forEach(function (task) { task(1e6); }); });
+    window.addEventListener('beforeprint', finishTasks);
     apply();
   }
 

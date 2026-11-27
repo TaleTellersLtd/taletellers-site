@@ -14,9 +14,9 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=6">
   <link rel="preload" href="fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/alegreya-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=19">
-  <script src="site.js?v=9"></script>
-  <script src="effects.js?v=5" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20">
+  <script src="site.js?v=9" defer></script>
+  <script src="effects.js?v=6" defer></script>
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TaleTellers">
@@ -41,6 +41,7 @@
       <a class="brand" href="index.html" aria-label="TaleTellers, home">
         <img class="brand-lockup" src="images/logo-day-lockup-cream.svg?v=1" width="185" height="44" alt="">
       </a>
+      <a class="btn btn-small header-cta-narrow" href="mailto:john@taletellers.co.uk">Email us</a>
       <nav class="site-nav" aria-label="Main">
         <ul>
           <li><a href="#work">Demos</a></li>
@@ -53,7 +54,7 @@
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <!-- ============ THE COVER: who we are ============ -->
     <section class="cover" aria-labelledby="site-title" data-live>
       <!-- EFFECTS: three sky layers (data-drift = pixels at full lean) that follow the pointer or a phone's tilt, and a few stars that twinkle. Decoration only. -->
@@ -118,7 +119,10 @@
             <figcaption>The website</figcaption>
             <div class="frame">
               <div class="frame-bar"><span class="bar-long">Provincial Grand Lodge of Linlithgowshire, concept demo</span><span class="bar-short">PGL Linlithgowshire, concept demo</span></div>
-              <img src="images/pgl-desktop.webp?v=2" width="1440" height="900" fetchpriority="high" alt="A Province's website: a green header, a yellow notices bar and this week's lodge meetings in the Province.">
+              <img src="images/pgl-desktop.webp?v=2" width="1440" height="900"
+                   srcset="images/pgl-desktop-720.webp 720w, images/pgl-desktop.webp?v=2 1440w"
+                   sizes="(max-width: 40rem) calc(100vw - 5rem), (max-width: 90rem) 45vw, 36rem"
+                   alt="A Province's website: a green header, a yellow notices bar and this week's lodge meetings in the Province.">
             </div>
           </figure>
           <figure class="screen screen-phone">
@@ -126,10 +130,10 @@
             <!-- PHONE LOOP, the same one the "app, with notifications" plate plays further down (one set of CSS:
                  styles.css, "The phone loop"), cut to this frame. Without motion it is one still frame. -->
             <div class="frame frame-phone phone-loop" data-live>
-              <img class="loop-home" src="images/pgl-phone.webp" width="520" height="1125" alt="A Province’s site on a phone. A reminder arrives for tonight’s meeting; one tap opens the lodge’s next meetings.">
-              <img class="loop-meeting" src="images/pgl-app-meeting.webp" width="375" height="812" fetchpriority="low" decoding="async" alt="">
+              <img class="loop-home" src="images/pgl-phone.webp" width="520" height="1125" loading="lazy" alt="A Province’s site on a phone. A reminder arrives for tonight’s meeting; one tap opens the lodge’s next meetings.">
+              <img class="loop-meeting" src="images/pgl-app-meeting.webp" width="375" height="812" loading="lazy" fetchpriority="low" decoding="async" alt="">
               <div class="loop-note" aria-hidden="true">
-                <p class="loop-from"><img src="images/pgl-crest.webp" width="72" height="72" fetchpriority="low" decoding="async" alt=""> <span>Provincial Grand Lodge of Linlithgowshire</span> <span>now</span></p>
+                <p class="loop-from"><img src="images/pgl-crest.webp" width="72" height="72" loading="lazy" fetchpriority="low" decoding="async" alt=""> <span>Provincial Grand Lodge of Linlithgowshire</span> <span>now</span></p>
                 <p class="loop-title">Tonight, 7.30pm</p>
                 <p class="loop-text">Entered Apprentice degree, St John Crofthead No. 374, Fauldhouse</p>
               </div>
@@ -139,7 +143,7 @@
           <figure class="screen screen-admin">
             <figcaption>The admin panel</figcaption>
             <div class="frame frame-phone">
-              <img src="images/admin-home.webp?v=2" width="520" height="880" alt="The admin panel for the Provincial Grand Lodge of Linlithgowshire demo, signed in as John Willis, listing Notices, Meetings, Pages, Photos and People.">
+              <img src="images/admin-home.webp?v=2" width="520" height="880" loading="lazy" alt="The admin panel for the Provincial Grand Lodge of Linlithgowshire demo, signed in as John Willis, listing Notices, Meetings, Pages, Photos and People.">
             </div>
           </figure>
         </div>
@@ -152,7 +156,7 @@
         <h2 id="work-title" data-reveal>Demos you can open on your phone</h2>
         <div class="axis-body" data-reveal="1">
           <p class="lead dropcap">These are concept demos: complete, working sites we built to show a Masonic Province and a Scottish plant hire firm what they could have.</p>
-          <p>Each is labelled as a demo on every page, so nobody takes it for the official site. Open one on your phone and try it.</p>
+          <p>Each is labelled as a demo on every page, so nobody takes it for the official site. Open one on your phone and try it. Demo forms do not send messages.</p>
         </div>
       </div>
 
@@ -160,7 +164,9 @@
         <ol class="cases">
           <li class="case">
             <figure class="case-media" data-reveal>
-              <img class="shot-desktop" src="images/pgl-desktop.webp?v=2" width="1440" height="900" loading="lazy" alt="Desktop view of the Provincial Grand Lodge of Linlithgowshire concept demo: green header, a yellow notices bar and This week in the Province, the lodge meetings for the next seven days.">
+              <img class="shot-desktop" src="images/pgl-desktop.webp?v=2" width="1440" height="900" loading="lazy"
+                   srcset="images/pgl-desktop-720.webp 720w, images/pgl-desktop.webp?v=2 1440w" sizes="auto, (max-width: 62rem) 80vw, 35rem"
+                   alt="Desktop view of the Provincial Grand Lodge of Linlithgowshire concept demo: green header, a yellow notices bar and This week in the Province, the lodge meetings for the next seven days.">
               <img class="shot-phone" src="images/pgl-phone.webp" width="520" height="1125" loading="lazy" alt="The same demo on a phone, listing this week's lodge meetings across the Province.">
             </figure>
             <div class="case-body" data-reveal="1">
@@ -179,7 +185,9 @@
 
           <li class="case">
             <figure class="case-media" data-reveal>
-              <img class="shot-desktop" src="images/ab2000-desktop.webp" width="1440" height="900" loading="lazy" alt="Desktop view of the AB2000 concept demo: photographs of two tracked excavators, a road sweeper and a third excavator in the yard, above the headline Operated and self drive plant hire, with Call and Hire enquiry buttons.">
+              <img class="shot-desktop" src="images/ab2000-desktop.webp" width="1440" height="900" loading="lazy"
+                   srcset="images/ab2000-desktop-720.webp 720w, images/ab2000-desktop.webp 1440w" sizes="auto, (max-width: 62rem) 80vw, 35rem"
+                   alt="Desktop view of the AB2000 concept demo: photographs of two tracked excavators, a road sweeper and a third excavator in the yard, above the headline Operated and self drive plant hire, with Call and Hire enquiry buttons.">
               <img class="shot-phone" src="images/ab2000-phone.webp" width="520" height="1125" loading="lazy" alt="The same demo on a phone: the two excavators, the headline, and the Call and Hire enquiry buttons.">
             </figure>
             <div class="case-body" data-reveal="1">
@@ -222,7 +230,9 @@
             <figure class="plate-figure">
               <div class="frame">
                 <div class="frame-bar"><span class="bar-long">Provincial Grand Lodge of Linlithgowshire, concept demo</span><span class="bar-short">PGL Linlithgowshire, concept demo</span></div>
-                <img src="images/pgl-desktop.webp?v=2" width="1440" height="900" loading="lazy" alt="A Province website: notices and a calendar of the week's lodge meetings.">
+                <img src="images/pgl-desktop.webp?v=2" width="1440" height="900" loading="lazy"
+                     srcset="images/pgl-desktop-720.webp 720w, images/pgl-desktop.webp?v=2 1440w" sizes="auto, (max-width: 62rem) 84vw, 40rem"
+                     alt="A Province website: notices and a calendar of the week's lodge meetings.">
               </div>
             </figure>
             <h3>The website</h3>
@@ -267,7 +277,9 @@
             <figure class="plate-figure">
               <div class="frame">
                 <div class="frame-bar">www.your-own-domain.co.uk</div>
-                <img src="images/ab2000-desktop.webp" width="1440" height="900" loading="lazy" alt="A plant hire firm’s website shown under an address bar reading www.your-own-domain.co.uk.">
+                <img src="images/ab2000-desktop.webp" width="1440" height="900" loading="lazy"
+                     srcset="images/ab2000-desktop-720.webp 720w, images/ab2000-desktop.webp 1440w" sizes="auto, (max-width: 62rem) 84vw, 40rem"
+                     alt="A plant hire firm’s website shown under an address bar reading www.your-own-domain.co.uk.">
               </div>
             </figure>
             <h3>Hosting, on your own domain</h3>
@@ -384,7 +396,7 @@
         <h3 class="tales-title" data-reveal>The tales so far</h3>
 
         <article class="tale-lead" data-reveal>
-          <img src="images/hyguns-logo.png" width="274" height="292" loading="lazy" alt="HyGuns logo">
+          <img src="images/hyguns-logo.png" width="274" height="292" loading="lazy" alt="">
           <div class="tale-lead-body">
             <p class="tale-meta">Hytale mod <span class="state state-live">Released</span></p>
             <h4>HyGuns</h4>

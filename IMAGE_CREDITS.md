@@ -14,6 +14,7 @@ CC0 needs no credit; the footer credits it anyway.
   (12 Nov 2026).
 - `images/ab2000-*.webp`: screenshots of TaleTellers' own AB2000 concept demo (see the next section for the
   photographs inside them).
+- The `*-720.webp` desktop variants are resized from the corresponding screenshots above and carry the same credits.
 - `images/admin-*.webp`: screenshots of the TaleTellers admin panel (12 Nov 2026), run locally with the Provincial
   Grand Lodge of Linlithgowshire concept demo's sample content and signed in as John Willis (director, named on
   Companies House). The Photos screen's three thumbnails (the Forth Bridge, Hopetoun House, an old county map) are the

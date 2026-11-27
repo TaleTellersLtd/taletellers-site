@@ -14,11 +14,11 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=6">
   <link rel="preload" href="fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/alegreya-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=19">
-  <script src="site.js?v=9"></script>
+  <link rel="stylesheet" href="styles.css?v=20">
+  <script src="site.js?v=9" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="index.html#main">Skip to content</a>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
     <div class="wrap">
@@ -28,6 +28,7 @@
       <a class="brand" href="index.html" aria-label="TaleTellers, home">
         <img class="brand-lockup" src="images/logo-day-lockup.svg?v=1" width="185" height="44" alt="">
       </a>
+      <a class="btn btn-small header-cta-narrow" href="mailto:john@taletellers.co.uk">Email us</a>
       <nav class="site-nav" aria-label="Main">
         <ul>
           <li><a href="work.html" aria-current="page">Demos</a></li>
@@ -40,7 +41,7 @@
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="page-head" aria-labelledby="work-title">
       <div class="wrap axis">
         <div data-reveal>
@@ -48,7 +49,7 @@
           <h1 id="work-title">Concept demos</h1>
         </div>
         <div class="axis-body" data-reveal="1">
-          <p class="lead">Each of these is a complete, working site, built to show a real organisation what it could have. Both are demos, and each says so at the top of every page.</p>
+          <p class="lead">Each of these is a complete, working site, built to show a real organisation what it could have. Both are demos, and each says so at the top of every page. Demo forms do not send messages.</p>
         </div>
       </div>
     </section>
@@ -71,7 +72,9 @@
           <p><a class="demo-link" href="https://thescar4295.github.io/pgl-linlithgowshire-demo/">View the concept demo<span class="visually-hidden">: Provincial Grand Lodge of Linlithgowshire</span></a></p>
         </div>
         <figure class="study-media" data-reveal="1">
-          <img class="shot-desktop" src="images/pgl-desktop.webp?v=2" width="1440" height="900" alt="Desktop view of the Provincial Grand Lodge of Linlithgowshire concept demo: notices and This week in the Province, the lodge meetings for the next seven days.">
+          <img class="shot-desktop" src="images/pgl-desktop.webp?v=2" width="1440" height="900" loading="lazy"
+               srcset="images/pgl-desktop-720.webp 720w, images/pgl-desktop.webp?v=2 1440w" sizes="auto, (max-width: 62rem) 91vw, 46rem"
+               alt="Desktop view of the Provincial Grand Lodge of Linlithgowshire concept demo: notices and This week in the Province, the lodge meetings for the next seven days.">
           <img class="shot-phone" src="images/pgl-phone.webp" width="520" height="1125" loading="lazy" alt="The same demo on a phone, showing this week in the Province.">
           <figcaption>Desktop and phone, from the demo as it runs today.</figcaption>
         </figure>
@@ -96,7 +99,9 @@
           <p><a class="demo-link" href="https://thescar4295.github.io/ab2000-demo/">View the concept demo<span class="visually-hidden">: AB2000</span></a></p>
         </div>
         <figure class="study-media" data-reveal="1">
-          <img class="shot-desktop" src="images/ab2000-desktop-tall.webp" width="1200" height="1650" loading="lazy" alt="Full-length desktop view of the AB2000 concept demo’s fleet page: photographs of two excavators, a lorry with a loader crane and a road sweeper, then the fleet list with an Add button beside each machine and a Your hire enquiry panel.">
+          <img class="shot-desktop" src="images/ab2000-desktop-tall.webp" width="1200" height="1650" loading="lazy"
+               srcset="images/ab2000-desktop-tall-720.webp 720w, images/ab2000-desktop-tall.webp 1200w" sizes="auto, (max-width: 62rem) 91vw, 46rem"
+               alt="Full-length desktop view of the AB2000 concept demo’s fleet page: photographs of two excavators, a lorry with a loader crane and a road sweeper, then the fleet list with an Add button beside each machine and a Your hire enquiry panel.">
           <img class="shot-phone" src="images/ab2000-phone.webp" width="520" height="1125" loading="lazy" alt="The demo’s home page on a phone: two tracked excavators in the yard, the headline Operated and self drive plant hire, and Call and Hire enquiry buttons.">
           <figcaption>Desktop and phone, from the demo as it runs today. Fleet photographs: AB2000.</figcaption>
         </figure>

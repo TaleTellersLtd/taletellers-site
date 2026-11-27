@@ -2,75 +2,42 @@
 <html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-IrD2+8y7MQype6pLLOoSb1ss4AazkAV37DthKZGocQI='; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-wVrIUXHGWvLHj9Vx3EjWiLpNs9KXDfx6hYxf4CzzgLA=' 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found - TaleTellers</title>
   <meta name="description" content="This page could not be found on the TaleTellers website.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#f1e4c6">
-  <!-- GitHub Pages serves this file for ANY missing path (including nested ones like /a/b/c), so it keeps its CSS
-       inline (hashed in the CSP above), the logo inline and the favicon as a data URI. The fonts and the parchment
-       are root-relative; if they don't load, the page falls back to plain parchment colour and system fonts. -->
+  <!-- GitHub Pages serves this file at any missing path. The stylesheet and home link resolve from
+       the site root, and the hashed layout and inline mark work even if the stylesheet is unavailable. -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='9' fill='%230e1830'/%3E%3Cg transform='translate(1.28 1.28) scale(0.96)'%3E%3Cpath d='M11 9H53A6 6 0 0 1 59 15V47C49 46.2 39.5 48.5 32 55C24.5 48.5 15 46.2 5 47V15A6 6 0 0 1 11 9ZM9.4 21.5H30.3V48.62C24.24 44.05 17.04 41.96 9.4 41.85ZM33.7 21.5H54.6V41.85C46.96 41.96 39.76 44.05 33.7 48.62ZM10.45 15.3a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0ZM16.25 15.3a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0ZM22.05 15.3a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0ZM13.05 25.6h13.6v4h-4.7v10h-4.2v-10h-4.7ZM37.35 25.6h13.6v4h-4.7v10h-4.2v-10h-4.7Z' fill='%23f1e4c6' fill-rule='evenodd'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css?v=20">
   <style>
-    @font-face { font-family: "Alegreya"; src: url("/fonts/alegreya-latin-wght-normal.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
-    @font-face { font-family: "Alegreya Sans"; src: url("/fonts/alegreya-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-    @font-face { font-family: "Alegreya Sans"; src: url("/fonts/alegreya-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-    :root { color-scheme: light; }
-    * { box-sizing: border-box; }
     body {
+      box-sizing: border-box;
       margin: 0;
-      min-height: 100vh;
-      min-height: 100dvh;
       display: grid;
+      min-height: 100vh;
+      min-height: 100svh;
       place-items: center;
-      padding: 2.5rem 1rem;
-      background: #f1e4c6 url("/images/parchment.webp") 0 0 / 512px 512px;
-      color: #4a3523;
-      font-family: "Alegreya Sans", "Gill Sans", "Segoe UI", system-ui, sans-serif;
-      font-size: 1.1875rem;
-      line-height: 1.5;
-      text-align: center;
-      overflow-wrap: anywhere;
+      padding-block: 2.5rem;
+      background-color: var(--page, #f1e4c6);
+      color: var(--ink, #4a3523);
     }
-    main { width: 100%; max-width: 34rem; min-width: 0; }
-    .logo { display: block; width: 5.5rem; height: 5.5rem; margin: 0 auto 1.75rem; }
-    .kicker { margin: 0; color: #2c5f1f; font-size: 1rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-    h1 {
-      margin: 0.5rem 0 0;
-      color: #33241a;
-      font-family: "Alegreya", "Iowan Old Style", Palatino, Georgia, serif;
-      font-size: clamp(2.25rem, 8vw, 3.5rem);
-      font-weight: 800;
-      line-height: 1.05;
-      letter-spacing: -0.015em;
-      text-wrap: balance;
-    }
-    p { margin: 1rem 0 0; text-wrap: pretty; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 3rem;
-      margin-top: 1.75rem;
-      padding: 0.65rem 1.4rem;
-      border-radius: 4px;
-      background: #3e7a2b;
-      color: #fffbf0;
-      font-size: 1.125rem;
-      font-weight: 700;
-      line-height: 1.2;
-      text-decoration: none;
-    }
-    .btn:hover { background: #2c5f1f; }
-    .btn:focus-visible { outline: 3px solid #1c5f82; outline-offset: 3px; }
+    .error-page { width: min(100% - 2rem, 34rem); text-align: center; }
+    .error-page .logo { display: block; margin: 0 auto 1.75rem; }
+    .error-page .chapter-mark { justify-content: center; margin: 0 0 0.5rem; }
+    .error-page .chapter-mark span::after { content: none; }
+    .error-page h1 { font-size: clamp(2.25rem, 8vw, 3.5rem); line-height: 1.05; text-wrap: balance; }
+    .error-page h1 + p { margin: 1rem 0; }
+    .error-page .btn { margin-top: 0.75rem; }
   </style>
 </head>
 <body>
-  <main>
+  <main class="error-page">
     <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="88" height="88" aria-hidden="true" focusable="false"><path d="M11 9H53A6 6 0 0 1 59 15V47C49 46.2 39.5 48.5 32 55C24.5 48.5 15 46.2 5 47V15A6 6 0 0 1 11 9ZM9.4 21.5H30.3V48.62C24.24 44.05 17.04 41.96 9.4 41.85ZM33.7 21.5H54.6V41.85C46.96 41.96 39.76 44.05 33.7 48.62ZM10.45 15.3a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0ZM16.25 15.3a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0ZM22.05 15.3a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0ZM13.05 25.6h13.6v4h-4.7v10h-4.2v-10h-4.7ZM37.35 25.6h13.6v4h-4.7v10h-4.2v-10h-4.7Z" fill="#1d4e89" fill-rule="evenodd"/></svg>
-    <p class="kicker">Error 404</p>
+    <p class="chapter-mark"><span>Error 404</span></p>
     <h1>This page of the story is missing.</h1>
     <p>The link may be old, or the page may have moved.</p>
     <!-- Root-relative on purpose: works at any depth on the custom domain. -->

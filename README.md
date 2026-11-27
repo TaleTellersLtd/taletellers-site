@@ -10,6 +10,11 @@
 > Masters: `Documents/TaleTellers/brand/logo/rebrand-20261116/day-A1-*.svg`. Credits: `IMAGE_CREDITS.md`. Older notes below describe the
 > previous site.
 >
+> **27 November 2026 audit.** In reduced motion, the chapter page and ink change colour together while the stars fade.
+> See [the audit](docs/reviews/AUDIT_CODEX_20261127.md) for fixes and verification.
+
+## Historical design notes
+
 > **Motion preview (branch `effects-preview-20261112`, not live).** `effects.js` (home page only, deferred, about
 > 3.9 KB gzipped) and the "Effects" part of `styles.css` add: drifting and twinkling stars and a glinting logo on
 > the cover, a phone that plays a 10-second loop of the Province demo, a page turn into Chapter II's night sky,
@@ -66,29 +71,26 @@
 Our main page for TaleTellers.co.uk - the website of TaleTellers Ltd, a Scottish creative studio that builds
 websites and apps and makes video game mods.
 
-Plain static HTML/CSS served by GitHub Pages. No build step, no JavaScript, no external fonts,
-CDNs, trackers or analytics. Do not change or delete `CNAME` (it sets the custom domain).
+GitHub Pages serves the static HTML, CSS, self-hosted fonts and optional JavaScript. There is no build step,
+and the site uses no external fonts, CDNs, trackers or analytics. `CNAME` sets the custom domain.
 
 ## Files
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | The whole site: hero, projects, about, contact, footer |
-| `styles.css` | All styles (dark theme, CSS/SVG art, responsive, reduced-motion) |
-| `privacy.html` | Short privacy page (no cookies/analytics, GitHub Pages logs, contact). Linked from the footer of `index.html` and itself; not on `404.html` (see below) |
-| `404.html` | "Page not found" page. Self-contained (inline CSS, data-URI favicon) because GitHub Pages serves it at any missing path, however deep |
+| `index.html`, `work.html` | The two chapters and the concept-demo case studies |
+| `styles.css` | Shared paper and night styles, responsive layout and reduced motion |
+| `site.js`, `effects.js` | Optional reveals and home-page effects |
+| `privacy.html` | Cookies, analytics, motion preference, GitHub Pages logs and contact |
+| `404.html` | Uses the site's root-relative stylesheet and a hashed inline fallback layout |
 | `favicon.svg` | Site icon |
 | `CNAME` | Custom domain for GitHub Pages - leave alone |
-| `robots.txt`, `sitemap.xml` | Search discovery for the homepage (404 excluded) |
-| `SITE_DECISIONS.md` | Audit items requiring John's facts or approval and remaining verification |
-| `scripts/check_site.py` | Offline source checks, including the 404 inline CSS CSP hash |
-
-`404.html` has no footer and its inline CSS is pinned by a CSP hash, so it has no Privacy link;
-adding one means editing that CSS and recalculating the hash (see below).
+| `robots.txt`, `sitemap.xml` | Search discovery for the public pages (404 excluded) |
+| `scripts/check_site.py`, `scripts/check_site.cjs` | Offline source and motion regression checks |
 
 ## Preview locally
 
-Either open `index.html` directly in a browser (double-click it), or run a local server from this folder:
+Run a local server from this folder to preview the pages with their Content Security Policy in effect.
 
 ```
 python -m http.server 8000
@@ -99,29 +101,23 @@ The 404 page's "Back" button links to `/`, which only goes home when served from
 
 ## Check locally
 
-There are no build/lint tools or dependencies. Run the offline source checks with
-Python's standard library:
+The offline checks use only Python and Node.js standard libraries.
 
 ```
 python scripts/check_site.py
+node scripts/check_site.cjs
 ```
 
-Both pages declare Content Security Policy and a no-referrer policy in their head.
-The homepage allows same-origin CSS; platform colour gradients live in `styles.css`.
-The 404 stays self-contained and allows only its hashed inline style block. If that
-CSS changes, recalculate its SHA-256 hash over the exact text between `<style>` and
-`</style>` (including whitespace, with HTML line endings normalised to LF) and update
-the CSP meta tag; the checker detects a stale hash.
+Each page declares a Content Security Policy and a no-referrer policy. The 404 allows same-origin CSS
+and its hashed inline layout. If the inline CSS changes, recalculate its SHA-256 hash over the exact text
+between `<style>` and `</style>` (including whitespace, with HTML line endings normalised to LF) and update
+the CSP meta tag. The Python checker detects a stale hash.
 
 GitHub Pages cannot apply custom response headers from a repository `_headers` file.
-Response-only protections and live header checks are tracked in `SITE_DECISIONS.md`.
-The audit's mobile backdrop-blur change awaits performance profiling; decorative
-hero animation is disabled for all visitors. No scripts, trackers or analytics added.
 
-## TODO before publishing
+## Historical launch checklist
 
-See `SITE_DECISIONS.md` for the audit's owner decisions, including privacy notice
-facts and approved social artwork. Keep unresolved company claims under review.
+These notes predate the current site. See the November audit for remaining owner decisions and checks.
 
 Placeholders are marked with `TODO` in the HTML (visible ones use a dashed amber `.todo` box, so they are
 hard to miss). Search for `TODO` to find them all.
