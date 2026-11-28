@@ -23,16 +23,19 @@ for (const name of ['index.html', 'work.html', 'privacy.html']) {
     assert.match(page, /Pause motion.+current tab session/);
   } else {
     assert.match(page, /<script src="site\.js\?[^"]+" defer>/);
-    assert.match(page, /Demo forms do not send messages\./);
+    assert.match(page, /Please use sample details only when trying the demo forms\./);
   }
-  for (const match of page.matchAll(/srcset="([^ ]+)-720\.webp 720w, ([^ ?"]+\.webp)(?:\?[^ ]+)? \d+w"\s+sizes="[^"]+"/g)) {
-    assert.ok(statSync(join(root, match[1] + '-720.webp')).size < statSync(join(root, match[2])).size);
+  for (const [, smaller, full] of page.matchAll(/srcset="([^ ]+-(?:240|720)\.webp) \d+w, ([^ ?"]+\.webp)(?:\?[^ ]+)? \d+w"\s+sizes="[^"]+"/g)) {
+    assert.ok(statSync(join(root, smaller)).size < statSync(join(root, full)).size);
   }
 }
 assert.match(read('index.html'), /pgl-desktop-720\.webp 720w/);
 assert.match(read('index.html'), /ab2000-desktop-720\.webp 720w/);
-assert.match(read('work.html'), /ab2000-desktop-tall-720\.webp 720w/);
 const work = read('work.html');
+assert.match(work, /pgl-desktop-720\.webp 720w/);
+assert.match(work, /ab2000-desktop-tall-720\.webp 720w/);
+assert.match(work, /pgl-phone-240\.webp 240w, images\/pgl-phone\.webp 520w" sizes="[^"]+"/);
+assert.match(work, /ab2000-phone-240\.webp 240w, images\/ab2000-phone\.webp 520w" sizes="[^"]+"/);
 const workIntro = work.match(/<section class="page-head"[\s\S]*?<\/section>/)[0];
 assert.doesNotMatch(workIntro, /\bdata-reveal\b/, 'The Work introduction must be visible before reveals run');
 assert.deepEqual([...work.matchAll(/<figcaption>(.*?)<\/figcaption>/g)].map(match => match[1]), [
@@ -91,21 +94,36 @@ const phones = meetingImages.map(() => {
   return phone;
 });
 const figure = { firstChild: { nodeType: 3, nodeValue: '87K+' } };
+const title = element();
+const turn = { ...element(), querySelector: selector => selector === '.chapter-name' ? title : null };
 let cancelled = 0;
 const shooting = { parentNode: sky, style: {}, animate: () => ({ cancel() { cancelled++; } }) };
 const reduce = { matches: false, addEventListener(type, fn) { this[type] = fn; } };
 const document = {
   documentElement: rootElement,
   readyState: 'complete',
-  querySelector: selector => selector === '.motion-toggle' ? button : null,
-  querySelectorAll: selector => ({ '.shooting': [shooting], '[data-live]': [sky, ...phones] }[selector] || []),
+  querySelector: selector => ({ '.motion-toggle': button, '.chapter-turn': turn }[selector] || null),
+  querySelectorAll: selector => ({
+    '.shooting': [shooting], '[data-live]': [sky, ...phones], '.tale-stats dd, .tale-figure': [figure]
+  }[selector] || []),
   addEventListener() {}
 };
-function IntersectionObserver(callback) {
-  observers.push(callback);
-  this.observe = this.unobserve = () => {};
+function IntersectionObserver(callback, options) {
+  const targets = new Set();
+  this.options = options;
+  this.observe = target => targets.add(target);
+  this.unobserve = target => targets.delete(target);
+  this.disconnect = () => targets.clear();
+  this.notify = entry => {
+    assert.ok(targets.has(entry.target), 'Intersection target must be observed');
+    callback([entry], this);
+  };
+  observers.push(this);
 }
-const window = { IntersectionObserver, matchMedia: () => reduce, requestIdleCallback: true, addEventListener() {} };
+const window = {
+  IntersectionObserver, innerHeight: 844, matchMedia: () => reduce, requestIdleCallback: true,
+  addEventListener(type, fn) { this[type] = fn; }
+};
 runInNewContext(read('effects.js'), {
   document, window, IntersectionObserver, sessionStorage: {
     getItem: key => stored.get(key), setItem: (key, value) => stored.set(key, value)
@@ -115,10 +133,10 @@ runInNewContext(read('effects.js'), {
   setTimeout: fn => enqueue(timers, fn), clearTimeout: id => timers.delete(id)
 });
 
-observers[0]([{ target: sky, isIntersecting: true }]);
+observers[0].notify({ target: sky, isIntersecting: true });
 assert.equal(button.textContent, 'Pause motion');
 runNext(timers);
-observers[1]([{ target: figure, isIntersecting: true }]);
+observers[1].notify({ target: figure, isIntersecting: true });
 runNext(frames, 16);
 assert.notEqual(figure.firstChild.nodeValue, '87K+');
 button.click();
@@ -139,18 +157,28 @@ assert.equal(timers.size, 0);
 assert.equal(button.hidden, true);
 console.log('PASS: pause settles count-up, cancels shooting stars, saves the preference and honours reduced motion');
 
-observers[0]([{ target: phones[0], isIntersecting: true }]);
+observers[0].notify({ target: phones[0], isIntersecting: true });
 assert.equal(phones[0].meeting, undefined, 'Reduced motion keeps a visible phone on its still');
 reduce.matches = false;
 reduce.change();
 assert.equal(phones[0].meeting.src, 'images/pgl-app-meeting.webp');
 assert.equal(phones[1].meeting, undefined, 'An offscreen phone stays on its still');
 button.click();
-observers[0]([{ target: phones[1], isIntersecting: true }]);
+observers[0].notify({ target: phones[1], isIntersecting: true });
 assert.equal(phones[1].meeting, undefined, 'A newly visible phone stays on its still while paused');
 button.click();
 assert.equal(phones[1].meeting.src, 'images/pgl-app-meeting.webp');
 console.log('PASS: phone meeting screenshots load only when their loops can play');
+
+assert.equal(observers[2].options.rootMargin, '0px 0px -464px 0px');
+observers[2].notify({ target: title, isIntersecting: true });
+assert.ok(turn.classList.contains('is-night'));
+window.innerHeight = 320;
+window.resize();
+assert.equal(observers[3].options.rootMargin, '0px 0px -176px 0px');
+observers[3].notify({ target: title, isIntersecting: false, boundingClientRect: { top: 150 } });
+assert.ok(!turn.classList.contains('is-night'));
+console.log('PASS: chapter colour trigger follows viewport height after resize');
 
 checkLayout().catch(error => {
   console.error(error);

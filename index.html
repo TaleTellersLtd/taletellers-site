@@ -14,9 +14,9 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=6">
   <link rel="preload" href="fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/alegreya-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=21">
+  <link rel="stylesheet" href="styles.css?v=22">
   <script src="site.js?v=9" defer></script>
-  <script src="effects.js?v=7" defer></script>
+  <script src="effects.js?v=8" defer></script>
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TaleTellers">
@@ -130,13 +130,13 @@
             <!-- PHONE LOOP, the same one the "app, with notifications" plate plays further down (one set of CSS:
                  styles.css, "The phone loop"), cut to this frame. Without motion it is one still frame. -->
             <div class="frame frame-phone phone-loop" data-live>
-              <img class="loop-home" src="images/pgl-phone.webp" width="520" height="1125" loading="lazy" alt="A Province’s site on a phone. A reminder arrives for tonight’s meeting; one tap opens the lodge’s next meetings.">
+              <img class="loop-home" src="images/pgl-phone.webp" width="520" height="1125" loading="lazy" alt="A Province’s demo site on a phone. The example shows a meeting reminder opening the lodge’s diary, captured 12 November 2026.">
               <template class="loop-meeting-source">
                 <img class="loop-meeting" src="images/pgl-app-meeting.webp" width="375" height="812" loading="lazy" fetchpriority="low" decoding="async" alt="">
               </template>
               <div class="loop-note" aria-hidden="true">
-                <p class="loop-from"><img src="images/pgl-crest.webp" width="72" height="72" loading="lazy" fetchpriority="low" decoding="async" alt=""> <span>Provincial Grand Lodge of Linlithgowshire</span> <span>now</span></p>
-                <p class="loop-title">Tonight, 7.30pm</p>
+                <p class="loop-from"><img src="images/pgl-crest.webp" width="72" height="72" loading="lazy" fetchpriority="low" decoding="async" alt=""> <span>Provincial Grand Lodge of Linlithgowshire</span> <time datetime="2026-11-12">12 Nov</time></p>
+                <p class="loop-title">Meeting at 7.30pm</p>
                 <p class="loop-text">Entered Apprentice degree, St John Crofthead No. 374, Fauldhouse</p>
               </div>
               <i class="loop-tap"></i>
@@ -149,7 +149,7 @@
             </div>
           </figure>
         </div>
-        <p class="stage-note">Real screens: one of our concept demos, and our admin panel running on that demo’s sample content.</p>
+        <p class="stage-note">Real screens: one of our concept demos, and our admin panel running on that demo’s sample content. Demo reminder and diary captured <time datetime="2026-11-12">12 November 2026</time>.</p>
       </div>
     </section>
 
@@ -158,7 +158,7 @@
         <h2 id="work-title" data-reveal>Demos you can open on your phone</h2>
         <div class="axis-body" data-reveal="1">
           <p class="lead dropcap">These are concept demos: complete, working sites we built to show a Masonic Province and a Scottish plant hire firm what they could have.</p>
-          <p>Each is labelled as a demo on every page, so nobody takes it for the official site. Open one on your phone and try it. Demo forms do not send messages.</p>
+          <p>Each is labelled as a demo on every page, so nobody takes it for the official site. Open one on your phone and try it. Please use sample details only when trying the demo forms.</p>
         </div>
       </div>
 
@@ -189,10 +189,10 @@
             <div class="case-body" data-reveal="1">
               <h3>AB2000</h3>
               <p class="case-kind">Concept demo</p>
-              <p>A Scottish plant hire firm’s site, built around its hire desk. The phone number stays in the header, and any machine in the fleet list can go straight into a hire enquiry.</p>
+              <p>A Scottish plant hire firm’s site, built around its hire desk. The phone number stays in the header, and you can add a listed equipment type to a hire enquiry.</p>
               <h4>What we built</h4>
               <ul class="built">
-                <li>“The fleet at a glance”: excavators, dozers, dumpers, rollers, attachments and sweepers, each with an “Add” button that puts it in your enquiry</li>
+                <li>“The fleet at a glance”: excavators, dozers, dumpers, rollers, attachments and sweepers, with “Add” buttons for equipment types and weight bands</li>
                 <li>A quick hire enquiry: what you need, operated or self-drive, where and when</li>
                 <li>Pages for plant, sweeper, transport and vacuum excavator hire, plus news, case studies, vacancies and used plant for sale</li>
               </ul>
@@ -247,13 +247,13 @@
             <figure class="plate-figure">
               <!-- PHONE LOOP: real screens of the PGL concept demo; the reminder card is HTML. Without motion it is one still frame. -->
               <div class="frame frame-phone plate-a phone-loop" data-live>
-                <img class="loop-home" src="images/pgl-phone.webp" width="520" height="1125" loading="lazy" alt="A Province’s site on a phone. A reminder arrives for tonight’s meeting; one tap opens the lodge’s next meetings.">
+                <img class="loop-home" src="images/pgl-phone.webp" width="520" height="1125" loading="lazy" alt="A Province’s demo site on a phone. The example shows a meeting reminder opening the lodge’s diary, captured 12 November 2026.">
                 <template class="loop-meeting-source">
                   <img class="loop-meeting" src="images/pgl-app-meeting.webp" width="375" height="812" loading="lazy" alt="">
                 </template>
                 <div class="loop-note" aria-hidden="true">
-                  <p class="loop-from"><img src="images/pgl-crest.webp" width="72" height="72" loading="lazy" alt=""> <span>Provincial Grand Lodge of Linlithgowshire</span> <span>now</span></p>
-                  <p class="loop-title">Tonight, 7.30pm</p>
+                  <p class="loop-from"><img src="images/pgl-crest.webp" width="72" height="72" loading="lazy" alt=""> <span>Provincial Grand Lodge of Linlithgowshire</span> <time datetime="2026-11-12">12 Nov</time></p>
+                  <p class="loop-title">Meeting at 7.30pm</p>
                   <p class="loop-text">Entered Apprentice degree, St John Crofthead No. 374, Fauldhouse</p>
                 </div>
                 <i class="loop-tap"></i>
@@ -262,6 +262,7 @@
                 <img src="images/admin-reminder-confirm.webp" width="560" height="431" loading="lazy" alt="The admin panel asking: This will send a message to 45 phones. Send it?">
               </div>
             </figure>
+            <p class="stage-note">Demo reminder and diary captured <time datetime="2026-11-12">12 November 2026</time>.</p>
           </li>
 
           <li class="plate plate-admin" data-reveal>
@@ -393,7 +394,7 @@
         </div>
 
         <div class="worlds-head">
-          <h2 id="worlds-title" data-reveal>We build the worlds your stories happen in.</h2>
+          <h2 id="worlds-title" data-reveal><span id="projects">We build the worlds your stories happen in.</span></h2>
           <p class="lead" data-reveal="1">Mods for the block-building games we love, with more worlds on the way. HyGuns brings guns to Hytale; three small Minecraft mods change how stone, wool and slabs craft.</p>
         </div>
 
@@ -475,7 +476,7 @@
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap">
         <div class="axis contact-top">
-          <h2 id="contact-title" data-reveal>Send word</h2>
+          <h2 id="contact-title" data-reveal><span id="about">Send word</span></h2>
           <div class="axis-body" data-reveal="1">
             <p class="lead">TaleTellers is run by John, a first-year MPhys Computational Physics student at the University of Edinburgh. TaleTellers Ltd is a registered Scottish company, based in West Lothian and Edinburgh.</p>
             <p>A lodge, a club, a charity or a shop: say who you are and what the site has to do. One email is enough to start.</p>

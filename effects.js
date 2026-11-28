@@ -255,10 +255,20 @@
     var turn = doc.querySelector('.chapter-turn');
     var title = turn && turn.querySelector('.chapter-name');
     if (title) {
-      new IntersectionObserver(function (entries) {
-        var entry = entries[entries.length - 1];
-        turn.classList.toggle('is-night', entry.isIntersecting || entry.boundingClientRect.top < 0);
-      }, { rootMargin: '0px 0px -55% 0px' }).observe(title);
+      var chapterObserver;
+      function observeChapter() {
+        if (chapterObserver) chapterObserver.disconnect();
+        // Percentage root margins are based on width, so use pixels from the viewport height.
+        var bottomMargin = -Math.round(window.innerHeight * 0.55);
+        chapterObserver = new IntersectionObserver(function (entries, observer) {
+          if (observer !== chapterObserver) return;
+          var entry = entries[entries.length - 1];
+          turn.classList.toggle('is-night', entry.isIntersecting || entry.boundingClientRect.top < 0);
+        }, { rootMargin: '0px 0px ' + bottomMargin + 'px 0px' });
+        chapterObserver.observe(title);
+      }
+      observeChapter();
+      window.addEventListener('resize', observeChapter);
     }
 
     button.addEventListener('click', function () {

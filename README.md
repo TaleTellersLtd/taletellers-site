@@ -5,8 +5,8 @@
 > without it. Fonts are self-hosted in `fonts/` (Alegreya, Alegreya Sans). Logo (18 Nov 2026): day
 > logo A1 "Double T" for the web side: `images/logo-day-lockup.svg` (blue, paper headers),
 > `images/logo-day-lockup-cream.svg` (home page's night header), `images/logo-day-mark-cream.svg` (the cover),
-> `favicon.svg`, `apple-touch-icon.png`, `images/og-card.png` (share image) and inline in `404.html` (with its favicon as a
-> data URI). The night pixel book `images/logo-mark.svg` (v4) is Chapter II's mark, with its glinting stars.
+> `favicon.svg` (the source for `favicon.ico` and `apple-touch-icon.png`), `images/og-card.png` (share image), and the
+> inline mark in `404.html`. The night pixel book `images/logo-mark.svg` (v4) is Chapter II's mark, with its glinting stars.
 > Masters: `Documents/TaleTellers/brand/logo/rebrand-20261116/day-A1-*.svg`. Credits: `IMAGE_CREDITS.md`. Older notes below describe the
 > previous site.
 >
@@ -81,7 +81,7 @@ and the site uses no external fonts, CDNs, trackers or analytics. `CNAME` sets t
 | `index.html`, `work.html` | The two chapters and the concept-demo case studies |
 | `styles.css` | Shared paper and night styles, responsive layout and reduced motion |
 | `site.js`, `effects.js` | Optional reveals and home-page effects |
-| `privacy.html` | Cookies, analytics, motion preference, GitHub Pages logs and contact |
+| `privacy.html` | Cookies, analytics, motion preference, GitHub Pages logs, client intake and contact |
 | `404.html` | Uses the site's root-relative stylesheet and a hashed inline fallback layout |
 | `favicon.svg` | Site icon |
 | `CNAME` | Custom domain for GitHub Pages - leave alone |

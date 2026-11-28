@@ -143,6 +143,7 @@ p:last-child { margin-bottom: 0; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; touch-action: manipulation; -webkit-tap-highlight-color: rgba(62, 122, 43, 0.2); }
 a:hover { text-decoration-thickness: 2px; }
 [id] { scroll-margin-top: 1rem; }
+h2 > span[id] { display: block; }
 
 :focus-visible { outline: 3px solid var(--green-text); outline-offset: 3px; }
 .stage :focus-visible { outline-color: var(--ink-strong); }
@@ -938,6 +939,7 @@ a:hover { text-decoration-thickness: 2px; }
 .loop-from { display: flex; align-items: center; gap: 0.45em; font-size: 0.86em; color: #5e554a; }
 .loop-from img { flex: none; width: 1.5em; height: 1.5em; border-radius: 22%; }
 .loop-from span:first-of-type { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.loop-from time { white-space: nowrap; }
 .loop-title { padding-top: 0.3em; font-size: 1.12em; font-weight: 700; }
 .loop-tap {
   position: absolute;
@@ -1217,8 +1219,16 @@ a:hover { text-decoration-thickness: 2px; }
   /* While effects.js tilts a card it sets the transform on every frame; the reveal's transition must not smooth it twice */
   .js .is-tilting { transition: none; will-change: transform; }
 
+  /* --- "Pause motion": every loop stops where it is. Scroll-linked moves (the page turn) stay in the visitor's hands. --- */
+  .fx-paused .tw,
+  .fx-paused .cover.is-live [data-drift],
+  .fx-paused .glint,
+  .fx-paused .blink,
+  .fx-paused .phone-loop.is-live * { animation-play-state: paused; }
+}
 
-
+/* Reserve enough height for the chapter title and epigraph at the visitor's default font size. */
+@media (prefers-reduced-motion: no-preference) and (min-height: 22rem) {
   /* --- The page turn ---
      .chapter-turn is a runway: one screen (the page) plus --turn-run of scroll. The stage sticks to the top of the
      screen for that scroll, and the page is turned like a leaf of a book, by a fold that crosses it:
@@ -1389,12 +1399,6 @@ a:hover { text-decoration-thickness: 2px; }
     .worlds-stars { display: none; }
   }
 
-  /* --- "Pause motion": every loop stops where it is. Scroll-linked moves (the page turn) stay in the visitor's hands. --- */
-  .fx-paused .tw,
-  .fx-paused .cover.is-live [data-drift],
-  .fx-paused .glint,
-  .fx-paused .blink,
-  .fx-paused .phone-loop.is-live * { animation-play-state: paused; }
 }
 
 /* ---------- The gentle version: what prefers-reduced-motion: reduce gets (John, 12 Nov 2026) ----------
@@ -1468,6 +1472,7 @@ a:hover { text-decoration-thickness: 2px; }
 .js [data-reveal]:focus-within,
 .js [data-reveal]:target,
 .js section:target [data-reveal] { opacity: 1; transform: none; transition: none; }
+.js [data-reveal]:has(> :target) { opacity: 1; transform: none; transition: none; }
 
 @media (forced-colors: active) {
   body,

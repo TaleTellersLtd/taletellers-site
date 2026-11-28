@@ -4,6 +4,7 @@ const { spawn } = require('node:child_process');
 const { once } = require('node:events');
 const { existsSync, mkdtempSync, readFileSync, realpathSync, rmSync } = require('node:fs');
 const { createServer } = require('node:http');
+const { tmpdir } = require('node:os');
 const { basename, dirname, extname, join } = require('node:path');
 const { setTimeout: delay } = require('node:timers/promises');
 
@@ -14,13 +15,15 @@ const pages = new Map([
 ]);
 const types = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',
-  '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp'
+  '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.ico': 'image/vnd.microsoft.icon',
+  '.png': 'image/png', '.webp': 'image/webp'
 };
 
 function servePage(request, response) {
   const path = new URL(request.url, 'http://127.0.0.1').pathname;
-  const name = pages.get(path) || path.slice(1);
-  if (!pages.has(path) && !/^(?:styles\.css|site\.js|effects\.js|favicon\.svg|apple-touch-icon\.png|(?:images|fonts)\/[\w.-]+)$/.test(name)) {
+  const page = pages.get(path === '/index.html' ? '/' : path);
+  const name = page || path.slice(1);
+  if (!page && !/^(?:styles\.css|site\.js|effects\.js|favicon\.(?:svg|ico)|apple-touch-icon\.png|(?:images|fonts)\/[\w.-]+)$/.test(name)) {
     response.writeHead(404).end();
     return;
   }
@@ -95,7 +98,7 @@ function debuggerClient(socket) {
 
 // These functions run in the browser, where CSS geometry and actual keyboard focus are available.
 function pageLayout() {
-  const targets = [...document.querySelectorAll('a[href], button')].filter(el => el.tabIndex >= 0 && !el.matches('.header-cta'));
+  const targets = [...document.querySelectorAll('a[href], button')].filter(el => el.tabIndex >= 0 && el.getClientRects().length);
   targets.forEach((el, index) => { el.dataset.tabCheck = index; });
   const { clientWidth, scrollWidth } = document.documentElement;
   return { clientWidth, scrollWidth, targets: targets.map(el => el.getAttribute('aria-label') || el.textContent.trim()) };
@@ -141,19 +144,42 @@ function homeOrder() {
   });
 }
 
+async function epigraphLayout() {
+  const epigraph = document.querySelector('.chapter-turn .epigraph');
+  epigraph.scrollIntoView({ block: 'center', behavior: 'instant' });
+  const text = document.createRange();
+  text.selectNodeContents(epigraph);
+  const deadline = performance.now() + 3000;
+  const content = epigraph.parentElement;
+  while (Number(getComputedStyle(content).opacity) < 1 && performance.now() < deadline) {
+    await new Promise(requestAnimationFrame);
+  }
+  const lines = [...text.getClientRects()];
+  return {
+    fontSize: getComputedStyle(document.documentElement).fontSize,
+    stagePosition: getComputedStyle(epigraph.closest('.chapter-stage')).position,
+    visible: getComputedStyle(content).opacity === '1' && lines.length > 0 && lines.every(line => {
+      const { left, right, top, bottom } = line;
+      return left >= 0 && right <= document.documentElement.clientWidth && top >= 0 && bottom <= innerHeight &&
+        epigraph.contains(document.elementFromPoint((left + right) / 2, (top + bottom) / 2));
+    })
+  };
+}
+
 async function checkLayout() {
-  const server = createServer(servePage).listen(0, '127.0.0.1');
-  const profile = mkdtempSync(join(root, '.site-check-'));
-  const chrome = spawn(browserCommand(), [
-    '--headless', '--disable-extensions', '--disable-background-networking', '--disable-component-update', '--no-proxy-server',
-    '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1', '--no-first-run', '--no-default-browser-check',
-    '--remote-debugging-port=0', '--user-data-dir=' + profile,
-    ...(process.argv.includes('--no-sandbox') ? ['--no-sandbox'] : []), 'about:blank'
-  ], { stdio: 'ignore', windowsHide: true });
-  let socket;
+  const temp = realpathSync(tmpdir());
+  const profile = mkdtempSync(join(temp, '.site-check-'));
+  let server, chrome, socket;
   try {
+    server = createServer(servePage).listen(0, '127.0.0.1');
     await once(server, 'listening');
     const origin = 'http://127.0.0.1:' + server.address().port;
+    chrome = spawn(browserCommand(), [
+      '--headless', '--disable-extensions', '--disable-background-networking', '--disable-component-update', '--no-proxy-server',
+      '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1', '--no-first-run', '--no-default-browser-check',
+      '--remote-debugging-port=0', '--user-data-dir=' + profile,
+      ...(process.argv.includes('--no-sandbox') ? ['--no-sandbox'] : []), 'about:blank'
+    ], { stdio: 'ignore', windowsHide: true });
     socket = await connect(chrome, profile);
     const { send, receive } = debuggerClient(socket);
     async function evaluate(expression) {
@@ -217,18 +243,31 @@ async function checkLayout() {
     })()`);
     assert.equal(loadedMeeting, false, 'Reduced motion must keep both meeting screenshots unloaded');
     console.log('PASS: neither reduced-motion phone requests the meeting screenshot');
+
+    await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
+    await send('Emulation.setDeviceMetricsOverride', { width: 768, height: 320, deviceScaleFactor: 1, mobile: false });
+    await send('Page.setFontSizes', { fontSizes: { standard: 32 } });
+    await load('/index.html');
+    const epigraph = await evaluate('(' + epigraphLayout + ')()');
+    assert.equal(epigraph.fontSize, '32px', 'The landscape case must use a 32px default font');
+    assert.equal(epigraph.stagePosition, 'static', 'Chapter II must use normal flow in short landscape');
+    assert.ok(epigraph.visible, 'The entire Chapter II epigraph must be visible at 768×320 with a 32px default font');
+    console.log('PASS: Chapter II epigraph at 768×320 with a 32px default font');
   } finally {
-    if (chrome.pid && chrome.exitCode === null && chrome.signalCode === null) {
-      const exited = once(chrome, 'exit');
-      if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify({ id: 0, method: 'Browser.close' }));
-      else chrome.kill();
-      await exited;
+    try {
+      if (chrome?.pid && chrome.exitCode === null && chrome.signalCode === null) {
+        const exited = once(chrome, 'exit');
+        if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify({ id: 0, method: 'Browser.close' }));
+        else chrome.kill();
+        await exited;
+      }
+    } finally {
+      socket?.close();
+      server?.close();
+      const target = realpathSync(profile);
+      assert.ok(dirname(target) === temp && basename(target).startsWith('.site-check-'));
+      rmSync(target, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
     }
-    socket?.close();
-    server.close();
-    const target = realpathSync(profile);
-    assert.ok(dirname(target) === root && basename(target).startsWith('.site-check-'));
-    rmSync(target, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
   }
 }
 

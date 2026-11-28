@@ -1,6 +1,6 @@
 # Image credits
 
-## Paper texture (licensed, credited in the footer of every page)
+## Paper texture (licensed, credited in the footers of Home, Work and Privacy)
 
 | File | What it is | Author | Licence | Source |
 | --- | --- | --- | --- | --- |
@@ -14,18 +14,22 @@ CC0 needs no credit; the footer credits it anyway.
   (12 Nov 2026).
 - `images/ab2000-*.webp`: screenshots of TaleTellers' own AB2000 concept demo (see the next section for the
   photographs inside them).
-- The `*-720.webp` desktop variants are resized from the corresponding screenshots above and carry the same credits.
+- The `*-720.webp` desktop and `*-240.webp` phone variants are resized from the corresponding screenshots above and carry the same credits.
 - `images/admin-*.webp`: screenshots of the TaleTellers admin panel (12 Nov 2026), run locally with the Provincial
   Grand Lodge of Linlithgowshire concept demo's sample content and signed in as John Willis (director, named on
   Companies House). The Photos screen's three thumbnails (the Forth Bridge, Hopetoun House, an old county map) are the
   Province's own photos from its current website, as used in the PGL demo; none shows a person.
+  The unused history screenshot is archived under `docs/_archive/`, which GitHub Pages' Jekyll build excludes.
 - `images/hyguns-logo.png`: the HyGuns logo.
 - `images/mod-stone.png`, `images/mod-wool.png`, `images/mod-slabs.png`: the project logos of our own Minecraft mods
   as shown on their CurseForge pages (All Stone To Tools, All Wools To String, All Slabs To Blocks), downloaded
   12 Nov 2026 from `media.forgecdn.net`, unaltered, 256 x 256. They show Minecraft items (a stone pickaxe, string, a
   cobblestone slab), which are Mojang's artwork: John to confirm he is happy using them on the company site.
-- `images/logo-mark.svg` (header) and `favicon.svg`: the TaleTellers logo, logo v4
-  (`brand/logo/rebrand-20261112/logo_v4.svg`, John 12 Nov 2026). Swap these two files to change it everywhere.
+- The TaleTellers A1 “Double T” is used in `images/logo-day-lockup.svg` (blue, paper headers),
+  `images/logo-day-lockup-cream.svg` (cream, home header), `images/logo-day-mark-cream.svg` (cover),
+  `favicon.svg` (cream on navy, also the source for the browser and touch icon variants), `images/og-card.png`
+  (share image), and the inline mark on `404.html`. The masters are `brand/logo/rebrand-20261116/day-A1-*.svg`.
+- `images/logo-mark.svg` is the night pixel book used in Chapter II (`brand/logo/rebrand-20261112/logo_v4.svg`).
 - The moon and stars at the top of Chapter II are the sky pieces of the old live site's hero SVG, reused unchanged
   at John's request. The motion preview (12 Nov 2026) uses the same SVG a second time, under the turning page. The
   extra stars, the logo's glints and the card sparkles are small CSS squares, not drawings. Anything that loops only
