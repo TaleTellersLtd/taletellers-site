@@ -104,8 +104,9 @@ function pageLayout() {
 async function focusedTarget() {
   const el = document.activeElement;
   let box = el.getBoundingClientRect();
-  // The site scrolls smoothly when Tab moves focus below the fold.
-  const deadline = performance.now() + 800;
+  // The site scrolls smoothly when Tab moves focus below the fold; a long jump in headless Chrome can take over a
+  // second (the 28 Nov night gate failed on the footer link at 800 ms).
+  const deadline = performance.now() + 3000;
   while ((box.top < -1 || box.bottom > innerHeight + 1) && performance.now() < deadline) {
     await new Promise(requestAnimationFrame);
     box = el.getBoundingClientRect();
