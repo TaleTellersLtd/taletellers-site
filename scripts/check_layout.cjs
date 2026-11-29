@@ -197,6 +197,9 @@ async function checkLayout() {
       await evaluate('document.fonts.ready.then(() => new Promise(resolve => requestIdleCallback(resolve, { timeout: 1500 })))');
     }
     await send('Page.enable');
+    // Smooth scrolling to a far focus target never settled in headless Chrome (night gates 28 and 29 Nov, even at 3 s),
+    // so the layout and focus pass runs with reduced motion: the site then scrolls instantly (styles.css reduce block).
+    await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
     for (const width of [320, 360, 390, 430, 768]) {
       const height = 844;
       await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
