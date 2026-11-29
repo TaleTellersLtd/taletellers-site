@@ -81,7 +81,7 @@ and the site uses no external fonts, CDNs, trackers or analytics. `CNAME` sets t
 | `index.html`, `work.html` | The two chapters and the concept-demo case studies |
 | `styles.css` | Shared paper and night styles, responsive layout and reduced motion |
 | `site.js`, `effects.js` | Optional reveals and home-page effects |
-| `privacy.html` | Cookies, analytics, motion preference, GitHub Pages logs, client intake and contact |
+| `privacy.html` | Cookies, analytics, motion preference, GitHub Pages logs, website, app and forms clients, and contact |
 | `404.html` | Uses the site's root-relative stylesheet and a hashed inline fallback layout |
 | `favicon.svg` | Site icon |
 | `CNAME` | Custom domain for GitHub Pages - leave alone |
