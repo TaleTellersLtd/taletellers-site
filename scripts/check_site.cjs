@@ -44,7 +44,7 @@ assert.deepEqual([...work.matchAll(/<figcaption>(.*?)<\/figcaption>/g)].map(matc
 ]);
 assert.match(work, /<li>“This week in the Province”:/);
 const home = read('index.html');
-assert.match(home, /<a class="text-link" href="#work">Choose a demo<\/a>/);
+assert.match(home, /<a class="text-link" href="#work">See our work<\/a>/);
 const meetingImages = [...home.matchAll(/<template class="loop-meeting-source">\s*<img class="loop-meeting" src="images\/pgl-app-meeting\.webp"[^>]*>\s*<\/template>/g)];
 assert.equal(meetingImages.length, 2);
 assert.equal([...home.matchAll(/pgl-app-meeting\.webp/g)].length, meetingImages.length);
