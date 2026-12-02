@@ -12,8 +12,8 @@ CC0 needs no credit; the footer credits it anyway.
 
 - `images/pgl-*.webp`: screenshots of TaleTellers' own Provincial Grand Lodge of Linlithgowshire concept demo
   (12 Nov 2026).
-- `images/ab2000-*.webp`: screenshots of TaleTellers' own AB2000 concept demo (see the next section for the
-  photographs inside them).
+- `images/wanderson-*.webp`: screenshots of the live William Anderson & Sons website, built by TaleTellers
+  (see the next section for the photographs inside them).
 - The `*-720.webp` desktop and `*-240.webp` phone variants are resized from the corresponding screenshots above and carry the same credits.
 - `images/admin-*.webp`: screenshots of the TaleTellers admin panel (12 Nov 2026), run locally with the Provincial
   Grand Lodge of Linlithgowshire concept demo's sample content and signed in as John Willis (director, named on
@@ -35,29 +35,24 @@ CC0 needs no credit; the footer credits it anyway.
   extra stars, the logo's glints and the card sparkles are small CSS squares, not drawings. Anything that loops only
   runs when the visitor allows motion, and "Pause motion" stops it (`scripts/check_site.py` checks both).
 
-### The AB2000 demo screenshots (12 Nov 2026)
+### The William Anderson & Sons screenshots (2 Dec 2026)
 
-Taken headless from <https://thescar4295.github.io/ab2000-demo/> on 12 Nov 2026 at device pixel ratio 2, scaled down
-and saved as WebP. Each keeps the demo's own "Concept demo by TaleTellers Ltd" banner, as the Province screenshots
-do. No person or face is in any frame (each photograph was checked at full size).
+Taken headless from <https://www.andersonprinters.com/> (the live site TaleTellers built and hosts for the firm) on
+2 Dec 2026 at device pixel ratio 2 with reduced motion, scaled down and saved as WebP. The firm agreed that TaleTellers
+may show the site on its own website (launch questions, Q36, answered 25 Nov 2026). No person or face is in any frame.
 
 | File | What it is | Photographs visible in it |
 | --- | --- | --- |
-| `images/ab2000-desktop.webp` | The demo's home page at 1440 x 900. Used in the home page case study and under the address bar in "Hosting, on your own domain". | Two Kobelco SK130LC tracked excavators; a truck-mounted road sweeper, side view; a SANY SY155U tracked excavator. |
-| `images/ab2000-phone.webp` | The home page at 390 x 844, saved at 520 x 1125. | The two Kobelco SK130LC tracked excavators. |
-| `images/ab2000-desktop-tall.webp` | The demo's Fleet Vehicles page at 1200 x 1650. Used on `work.html`. | The SANY SY155U; a DX100W wheeled excavator; a Scania eight-wheeler with a Palfinger lorry loader; the road sweeper. |
+| `images/wanderson-desktop.webp` | The home page at 1440 x 900. Used in the home page case study and under the address bar in "Hosting, on your own domain". | The ring of the firm's own photographs of its printed work around the headline. |
+| `images/wanderson-phone.webp` | The home page at 390 x 844, saved at 520 x 1125. | Eight of the same photographs. |
+| `images/wanderson-desktop-tall.webp` | The Our Services page at 1200 x 1650. Used on `work.html`. | Photographs of finished work in the Print section. |
 
-**Credit: "Photos: AB2000."** Every photograph in these three frames is AB2000's own, taken by AB2000 of its own
-fleet and supplied for its website, as the demo's own photo credits page records
-(<https://thescar4295.github.io/ab2000-demo/credits/>). They are credited on this site in the `work.html` caption
-("Fleet photographs: AB2000.") and in the footer of `index.html`.
+**Credit: "Photographs: William Anderson & Sons."** Every photograph in these frames is the firm's own, carried
+across from its previous website with its agreement. They are credited on this site in the `work.html` caption and in
+the footer of `index.html`.
 
-None of the Unsplash or Wikimedia Commons stand-in photographs listed in the demo's `docs/IMAGE_PROVENANCE.md` is in
-any of these frames, so no Creative Commons attribution is owed here. The one stand-in still used by the demo on
-12 Nov 2026 ("MTS - MAN suction excavator" by Cjp24, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/),
-via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:MTS_-_MAN_suction_excavator_(1).jpg)) shows workers
-and was kept out of frame on purpose. If a screenshot is ever retaken with that photo in view, it needs that
-credit and licence link on the page.
+The AB2000 concept demo screenshots were removed on 2 Dec 2026 (John: AB2000 may not go ahead); they are in the git
+history before that date.
 
 ### The phone loop in "The app, with notifications" (motion preview, 12 Nov 2026)
 

@@ -232,8 +232,8 @@ async function checkLayout() {
     await send('Emulation.setDeviceMetricsOverride', { width: 1366, height: 844, deviceScaleFactor: 1, mobile: false });
     await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
     await load('/');
-    const [province, ab2000, ...plates] = await evaluate('(' + homeOrder + ')()');
-    assert.ok(province.imageLeft && ab2000.imageRight && plates.every(plate => plate.imageAbove),
+    const [province, wanderson, ...plates] = await evaluate('(' + homeOrder + ')()');
+    assert.ok(province.imageLeft && wanderson.imageRight && plates.every(plate => plate.imageAbove),
       'The desktop layout must keep alternating case studies and place service screenshots above their text');
     console.log('PASS: desktop case-study and service screenshot placement');
     const loadedMeeting = await evaluate(`(async () => {

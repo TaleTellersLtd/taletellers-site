@@ -34,8 +34,8 @@
 > frame; the check fails a `.phone-loop` without `data-live`.
 >
 > **Content round (same branch, 12 Nov 2026, not live).** Cover line: "A Scottish creative studio building websites,
-> apps and video game mods." Two showcases only: the Provincial Grand Lodge of Linlithgowshire and AB2000 (a Scottish
-> plant hire firm), each a concept demo; the "Coming soon" slot stays. Services: no price list and no
+> apps and video game mods." Two showcases only: the Provincial Grand Lodge of Linlithgowshire (a concept demo) and,
+> since 2 Dec 2026, William Anderson & Sons (the live client site, replacing AB2000); the "Coming soon" slot stays. Services: no price list and no
 > plans (John, 16 Nov 2026). The old pricing section is one short block, "We create websites for large businesses,
 > small businesses and organisations", with a "Get in touch" button to the contact section; it keeps the id `pricing`
 > so older links still work, and the nav calls it "Services" (branch only; awaiting John's approval before publication).

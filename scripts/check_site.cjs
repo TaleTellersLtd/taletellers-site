@@ -30,17 +30,17 @@ for (const name of ['index.html', 'work.html', 'privacy.html']) {
   }
 }
 assert.match(read('index.html'), /pgl-desktop-720\.webp 720w/);
-assert.match(read('index.html'), /ab2000-desktop-720\.webp 720w/);
+assert.match(read('index.html'), /wanderson-desktop-720\.webp 720w/);
 const work = read('work.html');
 assert.match(work, /pgl-desktop-720\.webp 720w/);
-assert.match(work, /ab2000-desktop-tall-720\.webp 720w/);
+assert.match(work, /wanderson-desktop-tall-720\.webp 720w/);
 assert.match(work, /pgl-phone-240\.webp 240w, images\/pgl-phone\.webp 520w" sizes="[^"]+"/);
-assert.match(work, /ab2000-phone-240\.webp 240w, images\/ab2000-phone\.webp 520w" sizes="[^"]+"/);
+assert.match(work, /wanderson-phone-240\.webp 240w, images\/wanderson-phone\.webp 520w" sizes="[^"]+"/);
 const workIntro = work.match(/<section class="page-head"[\s\S]*?<\/section>/)[0];
 assert.doesNotMatch(workIntro, /\bdata-reveal\b/, 'The Work introduction must be visible before reveals run');
 assert.deepEqual([...work.matchAll(/<figcaption>(.*?)<\/figcaption>/g)].map(match => match[1]), [
   'Demo screenshots captured 12 November 2026.',
-  'Demo screenshots captured 12 November 2026. Fleet photographs: AB2000.'
+  'Screenshots of the live site captured 2 December 2026. Photographs: William Anderson &amp; Sons.'
 ]);
 assert.match(work, /<li>“This week in the Province”:/);
 const home = read('index.html');
